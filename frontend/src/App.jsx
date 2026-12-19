@@ -2,8 +2,13 @@ import { useState, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import "./App.css";
 
+const API_BASE_URL = (
+    import.meta.env.VITE_API_BASE_URL ||
+    "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
+
 const MAX_QUESTION_LENGTH = 1000;
-const REQUEST_TIMEOUT = 60000;
+const REQUEST_TIMEOUT = 120000;
 
 function getApiErrorMessage(status) {
     switch (status) {
@@ -42,7 +47,7 @@ function App() {
     const [history, setHistory] = useState([]);
 
     useEffect(() => {
-        fetch("http://127.0.0.1:8000/")
+        fetch(`${API_BASE_URL}/`)
             .then(response => {
                 if (!response.ok) {
                     throw new Error("Request failed");
@@ -89,9 +94,7 @@ function App() {
 
     try {
         
-        const response = await fetch(
-            "http://127.0.0.1:8000/ask",
-            {
+        const response = await fetch(`${API_BASE_URL}/ask`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
