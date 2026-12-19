@@ -1,0 +1,719 @@
+
+.app-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.app-header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #4338ca;
+    margin-bottom: 10px;
+}
+
+.app-header p {
+    font-size: 16px;
+    color: #64748b;
+}
+
+.main-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.1);
+}
+
+.app-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Connection status */
+
+.connection-status {
+    background-color: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 14px;
+    margin-bottom: 25px;
+} 
+
+/* Question section */
+
+.question-section h2 {
+    font-size: 22px;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.question-section label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.question-input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-size: 16px;
+    line-height: 1.6;
+    resize: vertical;
+    min-height: 120px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.question-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.question-input:disabled {
+    background-color: #f1f5f9;
+    cursor: not-allowed;
+}
+
+/* Generate AI Answer button */
+
+.ask-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.ask-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3);
+}
+
+.ask-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.ask-button:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 3px;
+}
+
+.ask-button:disabled {
+    background: #a5b4fc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+} 
+
+/* AI Answer section */
+
+.answer-section {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.answer-section h2 {
+    font-size: 22px;
+    color: #1e293b;
+    margin-bottom: 15px;
+}
+
+.answer-box {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 120px;
+}
+
+.answer-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #334155;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.placeholder-text {
+    color: #64748b;
+    font-size: 15px;
+    font-style: italic;
+} 
+
+/* Error message */
+
+.error-message {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Loading indicator */
+
+.loading-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #4f46e5;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-message::before {
+        animation: none;
+    }
+}
+
+/* Markdown headings */
+
+.answer-text h1,
+.answer-text h2,
+.answer-text h3,
+.answer-text h4 {
+    color: #1e293b;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.answer-text h1 {
+    font-size: 26px;
+}
+
+.answer-text h2 {
+    font-size: 22px;
+}
+
+.answer-text h3 {
+    font-size: 19px;
+}
+
+/* Markdown paragraphs */
+
+.answer-text p {
+    margin-bottom: 14px;
+}
+
+/* Markdown lists */
+
+.answer-text ul,
+.answer-text ol {
+    padding-left: 25px;
+    margin-bottom: 16px;
+}
+
+.answer-text li {
+    margin-bottom: 8px;
+}
+
+/* Bold text */
+
+.answer-text strong {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+/* Horizontal divider */
+
+.answer-text hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 24px 0;
+} 
+
+/* Programming code blocks */
+
+.answer-text pre {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    padding: 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 16px 0;
+    line-height: 1.6;
+}
+
+.answer-text code {
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+/* Inline code */
+
+.answer-text :not(pre) > code {
+    background-color: #e0e7ff;
+    color: #4338ca;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Code inside code blocks */
+
+.answer-text pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    white-space: pre;
+} 
+
+/* Markdown links */
+
+.answer-text a {
+    color: #4f46e5;
+    text-decoration: underline;
+}
+
+.answer-text a:hover {
+    color: #3730a3;
+}
+
+/* Markdown quotations */
+
+.answer-text blockquote {
+    border-left: 4px solid #6366f1;
+    background-color: #eef2ff;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+} 
+
+/* Tablet responsive design */
+
+@media (max-width: 768px) {
+
+    .app-container {
+        padding: 25px 15px;
+    }
+
+    .app-header h1 {
+        font-size: 30px;
+    }
+
+    .main-card {
+        padding: 22px;
+    }
+
+    .answer-box {
+        padding: 16px;
+    }
+
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 480px) {
+
+    .app-container {
+        padding: 20px 12px;
+    }
+
+    .app-header {
+        margin-bottom: 20px;
+    }
+
+    .app-header h1 {
+        font-size: 26px;
+    }
+
+    .app-header p {
+        font-size: 14px;
+    }
+
+    .main-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .question-section h2,
+    .answer-section h2 {
+        font-size: 20px;
+    }
+
+    .connection-status {
+        font-size: 12px;
+    }
+
+    .question-input {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .ask-button {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .answer-box {
+        padding: 12px;
+    }
+
+    .answer-text {
+        font-size: 14px;
+    }
+
+    .answer-text pre {
+        padding: 12px;
+    }
+
+    .answer-text code {
+        font-size: 12px;
+    }
+
+    .app-footer {
+        font-size: 11px;
+    }
+
+}
+
+/* Conversation History Section */
+
+.history-section {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.history-section h2 {
+    color: #1e293b;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.history-count {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+} 
+
+/* Conversation Card */
+
+.history-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.history-card h3 {
+    color: #2563eb;
+    font-size: 18px;
+    margin-bottom: 12px;
+} 
+
+/* History Question */
+
+.history-question {
+    background-color: #eff6ff;
+    color: #1e3a8a;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* History Answer */
+
+.history-answer {
+    background-color: #ffffff;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    line-height: 1.7;
+    min-width: 0;
+}
+
+.history-answer h4 {
+    color: #1e293b;
+    margin-bottom: 12px;
+} 
+
+/* History Markdown Formatting */
+
+.history-answer p {
+    margin-bottom: 12px;
+}
+
+.history-answer ul,
+.history-answer ol {
+    padding-left: 24px;
+    margin-bottom: 12px;
+}
+
+.history-answer li {
+    margin-bottom: 6px;
+}
+
+.history-answer pre {
+    background-color: #1e293b;
+    color: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.history-answer code {
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+.history-answer img {
+    max-width: 100%;
+    height: auto;
+} 
+
+/* Conversation History - Tablet */
+
+@media (max-width: 768px) {
+    .history-section {
+        margin-top: 24px;
+        padding-top: 20px;
+    }
+
+    .history-section h2 {
+        font-size: 22px;
+    }
+
+    .history-card {
+        padding: 16px;
+    }
+
+    .history-answer {
+        padding: 14px;
+    }
+} 
+
+/* Conversation History - Mobile */
+
+@media (max-width: 480px) {
+    .history-section h2 {
+        font-size: 20px;
+    }
+
+    .history-card {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    .history-card h3 {
+        font-size: 16px;
+    }
+
+    .history-question {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .history-answer {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .history-answer pre {
+        padding: 10px;
+    }
+
+    .history-answer code {
+        font-size: 12px;
+    }
+}
+
+/* Conversation History Header */
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.history-header h2 {
+    margin: 0;
+} 
+
+/* Clear History Button */
+
+.clear-history-button {
+    background-color: #ffffff;
+    color: #dc2626;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+} 
+
+/* Clear History Hover Effect */
+
+.clear-history-button:hover:not(:disabled) {
+    background-color: #b91c1c;
+    color: #ffffff;
+    border-color: #b91c1c;
+}
+
+/* Keyboard Focus */
+
+.clear-history-button:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 3px;
+}
+
+/* Disabled Button */
+
+.clear-history-button:disabled {
+    background-color: #e2e8f0;
+    color: #64748b;
+    border-color: #cbd5e1;
+    cursor: not-allowed;
+} 
+
+/* Clear History - Tablet */
+
+@media (max-width: 768px) {
+    .clear-history-button {
+        padding: 8px 14px;
+        font-size: 13px;
+    } 
+} 
+
+/* Clear History - Mobile */
+
+@media (max-width: 480px) {
+    .history-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .clear-history-button {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        font-size: 14px;
+    }
+} 
+
+/* Question character counter */
+
+.character-counter {
+    margin-top: 6px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #64748b;
+    text-align: right;
+    font-weight: 500;
+}
+
+.character-limit-warning {
+    color: #b45309;
+}
+
+.character-limit-exceeded {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    .character-counter {
+        font-size: 12px;
+    }
+}
+
+/* Animated loading spinner */
+
+.loading-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+}
+
+.loading-spinner {
+    width: 26px;
+    height: 26px;
+    border: 3px solid #dbeafe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: spin 0.8s linear infinite;
+}
+
+.loading-container .loading-message {
+    margin: 0;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        animation: none;
+    }
+}
