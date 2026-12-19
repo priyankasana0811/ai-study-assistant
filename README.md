@@ -4,6 +4,17 @@ An AI-powered full-stack web application that helps students
 learn concepts, explore topics, and generate educational
 answers using Google Gemini AI.
 
+## 🌐 Live Demo
+
+[Launch AI Study Assistant](https://ai-study-assistant-ruby-one.vercel.app/)
+
+- Frontend Hosting: Vercel
+- Backend Hosting: Render
+- AI Integration: Google Gemini API
+
+Note: The backend uses Render's free tier.
+The first request may take longer due to a cold start.
+
 ## Features
 
 - AI-powered question answering
@@ -56,7 +67,25 @@ answers using Google Gemini AI.
 
 ## Application Architecture
 
-User → React Frontend → FastAPI Backend → Gemini API
+```text
+User (Browser)
+      |
+      v
+React Frontend (Vercel)
+      |
+      | REST API
+      v
+FastAPI Backend (Render)
+      |
+      v
+Google Gemini API
+```
+
+The frontend sends user questions to the FastAPI
+backend through a REST API. The backend communicates
+with Google Gemini AI and returns the generated
+answer to the frontend.
+
 
 The frontend sends questions to the backend using a REST API.
 The backend communicates with Gemini and returns the
@@ -168,10 +197,12 @@ The `.env` file must be excluded from version control.
 
 ## Future Enhancements
 
-- User authentication
+- User authentication and login
+- Database integration
 - Persistent conversation history
 - Context-aware AI conversations
-- Cloud deployment
+- Automated testing
+- Improved security and scalability
 
 ## Author
 
