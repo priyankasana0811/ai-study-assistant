@@ -1,6 +1,11 @@
-from fastapi import FastAPI, HTTPException
+
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
 
 import os
 from pathlib import Path
@@ -16,11 +21,30 @@ if not api_key:
 
 client = genai.Client(api_key=api_key)
 
+
+
 app = FastAPI()
+
+limiter = Limiter(key_func=get_remote_address)
+
+app.state.limiter = limiter
+
+app.add_exception_handler(
+    RateLimitExceeded,
+    _rate_limit_exceeded_handler
+)
+
+allowed_origins = ["http://localhost:5173"]
+
+
+frontend_url = os.getenv("FRONTEND_URL")
+
+if frontend_url:
+    allowed_origins.append(frontend_url.rstrip("/"))
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -33,16 +57,27 @@ def home():
 class QuestionRequest(BaseModel):
     question: str 
     
+
 @app.post("/ask")
-def ask_question(request: QuestionRequest):
+@limiter.limit("5/minute")
+def ask_question(request: Request, body: QuestionRequest):
 
-    question = request.question.strip()
+    question = body.question.strip()
 
+
+    
     if not question:
         raise HTTPException(
             status_code=400,
             detail="Please enter a question."
         )
+
+    if len(body.question) > 1000:
+        raise HTTPException(
+            status_code=400,
+            detail="Question must not exceed 1000 characters."
+        )
+
 
     try:
         response = client.models.generate_content(
